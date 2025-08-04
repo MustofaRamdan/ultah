@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400&display=swap');
+
+/* Scene & Background */
+body, html { 
+    margin: 0; padding: 0; width: 100%; height: 100%; 
+    overflow: hidden; 
+    background: linear-gradient(120deg, #ffdde1, #ee9ca7);
+    font-family: 'Quicksand', sans-serif;
+}
+
+.love-scene {
+    height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    perspective: 2000px;
+    cursor: pointer;
+}
+
+.floating-hearts {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 24px;
+    animation: float-up 15s infinite linear;
+}
+.heart::before { content: '♥'; }
+
+@keyframes float-up {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%, 90% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.heart:nth-child(1) { left: 10%; font-size: 20px; animation-delay: 0s; }
+.heart:nth-child(2) { left: 20%; font-size: 16px; animation-delay: -13s; }
+.heart:nth-child(3) { left: 30%; font-size: 28px; animation-delay: -9s; }
+.heart:nth-child(4) { left: 40%; font-size: 18px; animation-delay: -4s; }
+.heart:nth-child(5) { left: 50%; font-size: 32px; animation-delay: -11s; }
+.heart:nth-child(6) { left: 60%; font-size: 14px; animation-delay: -7s; }
+.heart:nth-child(7) { left: 70%; font-size: 22px; animation-delay: -2s; }
+.heart:nth-child(8) { left: 80%; font-size: 19px; animation-delay: -14s; }
+.heart:nth-child(9) { left: 90%; font-size: 25px; animation-delay: -6s; }
+
+/* Card Wrapper */
+.card-wrapper {
+    width: 350px; height: 520px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform-origin: center; /* Fix for the vertical shift bug */
+    transition: transform 1s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+.card-wrapper.open { transform: rotateY(-180deg); }
+
+.card-front, .card-inside {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    /* The `position: relative` was a bug and has been removed */
+}
+
+/* Elegant Inner Border */
+.card-front::before, .card-inside::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    border: 1px solid rgba(233, 30, 99, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Card Front */
+.card-front {
+    background: #ffffff;
+    display: flex; justify-content: center; align-items: center; text-align: center;
+}
+
+.front-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: #e91e63;
+    margin: 0;
+}
+
+.front-content .heart-icon { color: #ff80ab; }
+.front-content p { color: #aaa; margin-top: 15px; }
+
+/* Card Inside */
+.card-inside {
+    background: #fff0f3;
+    transform: rotateY(180deg);
+}
+
+.inside-content {
+    padding: 40px; /* Increased padding to not overlap with new border */
+    box-sizing: border-box;
+    display: flex; justify-content: center; align-items: center;
+    height: 100%;
+    position: relative;
+}
+
+.story-container {
+    text-align: center;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.story-container.hidden { opacity: 0; }
+
+.story-text {
+    font-size: 1.2rem; 
+    color: #555; 
+    min-height: 120px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Ornate Divider */
+.divider { 
+    height: 1px; width: 50%; margin: 15px auto;
+    background: linear-gradient(to right, transparent, #ff80ab, transparent);
+}
+
+/* Photo Container */
+.photo-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    opacity: 0; 
+    transform: translate(-50%, -50%) scale(0.8);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.photo-container.visible { 
+    opacity: 1; 
+    transform: translate(-50%, -50%) scale(1); 
+}
+
+.heart-frame {
+    width: 220px; height: 200px;
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.heart-frame::before {
+    content: '♥';
+    font-size: 250px;
+    color: white;
+    text-shadow: 0 0 20px rgba(233, 30, 99, 0.5);
+    position: absolute;
+}
+
+.heart-frame img {
+    width: 180px; height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+}
+
+.photo-container h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #e91e63;
+    text-align: center;
+    margin-top: 20px; /* This is for Happy Birthday below the photo */
+}
+
+.person-name {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 2.2rem; /* Made larger and more elegant */
+    color: #e91e63; /* Matched the main theme color */
+    margin-bottom: 10px; /* Adjusted spacing */
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .card-wrapper { width: 300px; height: 450px; }
+    .front-content h1 { font-size: 2.2rem; }
+    .story-text { font-size: 1rem; }
+    .heart-frame { width: 180px; height: 160px; }
+    .heart-frame::before { font-size: 200px; }
+    .heart-frame img { width: 140px; height: 140px; }
+    .photo-container h2 { font-size: 2.5rem; }
+}
